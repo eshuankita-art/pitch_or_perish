@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch or Perish - Startup Idea Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <h1>Pitch or Perish</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <i class="fas fa-lightbulb"></i>
+                    <span class="stat-label">Ideas Generated</span>
+                    <span class="stat-value" id="ideasCount">0</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="stat-label">Success Rate</span>
+                    <span class="stat-value" id="successRate">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="input-container">
+                    <h2>Generate Your Next Billion-Dollar Idea</h2>
+                    <p class="subtitle">Enter a domain and let AI analyze its potential</p>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="domainInput" 
+                            placeholder="e.g., sustainable fashion, AI healthcare, fintech..."
+                            class="domain-input"
+                        >
+                        <button id="generateBtn" class="generate-btn">
+                            <i class="fas fa-magic"></i>
+                            Generate Idea
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="idea-title">
+                            <h3 id="ideaTitle">Startup Idea</h3>
+                            <div class="score-badge" id="scoreBadge">
+                                <span class="score-value" id="scoreValue">0</span>
+                                <span class="score-label">Score</span>
+                            </div>
+                        </div>
+                        <div class="verdict" id="verdict">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>PITCH</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="idea-description" id="ideaDescription">
+                            <!-- Idea description will be inserted here -->
+                        </div>
+
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4><i class="fas fa-plus-circle"></i> Pros</h4>
+                                <ul id="prosList">
+                                    <!-- Pros will be inserted here -->
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4><i class="fas fa-minus-circle"></i> Cons</h4>
+                                <ul id="consList">
+                                    <!-- Cons will be inserted here -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="metric-label">Market Size</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" id="marketSizeBar" style="width: 0%"></div>
+                                </div>
+                                <span class="metric-value" id="marketSizeValue">$0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Competition</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" id="competitionBar" style="width: 0%"></div>
+                                </div>
+                                <span class="metric-value" id="competitionValue">Low</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Innovation</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" id="innovationBar" style="width: 0%"></div>
+                                </div>
+                                <span class="metric-value" id="innovationValue">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="action-btn secondary" onclick="regenerateIdea()">
+                                <i class="fas fa-redo"></i>
+                                Regenerate
+                            </button>
+                            <button class="action-btn primary" onclick="saveIdea()">
+                                <i class="fas fa-save"></i>
+                                Save Idea
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chat-section" id="chatSection" style="display: none;">
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <h3><i class="fas fa-comments"></i> Startup Idea Chatbot</h3>
+                        <p>Ask anything about your idea: validation, GTM, pricing, competitors, and next steps.</p>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages"></div>
+
+                    <div class="chat-input-row">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            class="chat-input"
+                            placeholder="e.g., Who should be my first customer segment?"
+                        >
+                        <button id="chatSendBtn" class="chat-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Ask
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history-section" id="historySection" style="display: none;">
+                <h3>Idea History</h3>
+                <div class="history-grid" id="historyGrid">
+                    <!-- History cards will be inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Pitch or Perish. Built for ambitious founders.</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Analyzing market potential...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

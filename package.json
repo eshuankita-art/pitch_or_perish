@@ -1,0 +1,30 @@
+{
+  "name": "pitch-or-perish",
+  "version": "1.0.0",
+  "description": "A modern startup idea generator with dark-themed investor dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "serve": "python -m http.server 8080"
+  },
+  "keywords": [
+    "startup",
+    "idea-generator",
+    "investor",
+    "dashboard",
+    "dark-theme"
+  ],
+  "author": "Pitch or Perish Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
